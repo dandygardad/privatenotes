@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlight from {{.Title}}</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: rgba(22, 27, 34, 0.7);
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --gradient: linear-gradient(135deg, rgba(88, 166, 255, 0.15) 0%, rgba(13, 17, 23, 0) 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            /* Soft mesh gradient background */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(163, 113, 247, 0.08), transparent 25%);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 680px;
+            gap: 20px;
+        }
+
+        .brand-header {
+            width: 100%;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding-left: 4px;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .brand-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .brand-title a {
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+        }
+
+        .shiny-text {
+            background-image: linear-gradient(
+                -45deg, 
+                var(--text-primary) 35%, 
+                #58a6ff 45%, 
+                #a371f7 55%, 
+                var(--text-primary) 65%
+            );
+            background-size: 250% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-position: 100% 0;
+            transition: background-position 0.6s ease;
+        }
+
+        .brand-title a:hover .shiny-text {
+            background-position: 0% 0;
+        }
+
+        .brand-title a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #ffffff;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 2px;
+        }
+
+        .brand-title a:hover::after {
+            width: 100%;
+        }
+
+        .brand-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .brand-subtitle a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .brand-subtitle a:hover {
+            color: #79c0ff;
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 100%;
+            background: var(--card-bg);
+            /* Glassmorphism effect */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 24px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Top colored accent line */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #58a6ff, #a371f7);
+        }
+
+        .quote-icon {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            color: rgba(88, 166, 255, 0.2);
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .quote-text {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-top: 30px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.01em;
+        }
+
+        .note-box {
+            background: rgba(88, 166, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        .note-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-grow: 1;
+        }
+
+        .book-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        .book-author {
+            font-size: 0.85rem;
+        }
+
+        .cfi-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .cfi-badge:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            max-width: 100%;
+            white-space: normal;
+            word-break: break-all;
+        }
+
+        .user-info {
+            margin-top: 24px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-family: monospace;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: fadeIn 1s ease 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .page-wrapper {
+                gap: 16px;
+            }
+            .brand-header {
+                justify-content: center;
+                padding-left: 0;
+            }
+            .brand-title {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+            .quote-icon {
+                font-size: 60px;
+                top: 15px;
+                left: 15px;
+            }
+            .quote-text {
+                font-size: 1.05rem;
+                margin-top: 20px;
+            }
+            .note-box {
+                padding: 12px 16px;
+                margin-bottom: 24px;
+                font-size: 0.9rem;
+            }
+            .meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="brand-header">
+            <div class="brand-title"><a href="https://github.com/dandygardad/ibooks-tweet" target="_blank" rel="noopener noreferrer"><span class="shiny-text">privatenotes</span></a></div>
+            <div class="brand-subtitle">by <a href="https://dandygarda.com" target="_blank" rel="noopener noreferrer">dandygarda</a></div>
+        </div>
+        
+        <div class="container">
+        <div class="quote-icon">"</div>
+        <div class="quote-text">
+            {{.Quote}}
+        </div>
+        
+        {{if .Note}}
+        <div class="note-box">
+            <div class="note-label">My Note</div>
+            {{.Note}}
+        </div>
+        {{end}}
+
+        <div class="meta">
+            <div class="book-info">
+                <span class="book-title">{{.Title}}</span>
+                <span class="book-author">by {{.Author}}</span>
+            </div>
+            
+            {{if .Location}}
+            <div class="cfi-badge" title="Book Location">
+                {{.Location}}
+            </div>
+            {{end}}
+        </div>
+    </div>
+    
+    <div class="user-info" id="user-info">
+        Identifying secure connection...
+    </div>
+</div>
+
+<script>
+    fetch('https://get.geojs.io/v1/ip/geo.json')
+        .then(response => response.json())
+        .then(data => {
+            const userInfo = document.getElementById('user-info');
+            if (data.ip && data.country) {
+                const location = data.city ? `${data.city}, ${data.country}` : data.country;
+                userInfo.innerHTML = `Accessed from ${data.ip} &mdash; ${location}`;
+            } else {
+                userInfo.innerHTML = `Unknown Location`;
+            }
+        })
+        .catch(() => {
+            const userInfo = document.getElementById('user-info');
+            userInfo.innerHTML = `Location lookup failed`;
+        });
+</script>
+</body>
+</html>

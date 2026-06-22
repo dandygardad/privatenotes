@@ -1,0 +1,7 @@
+.env
+ibooks-tweet
+web/web
+*.exe
+*.o
+*.a
+.DS_Store
